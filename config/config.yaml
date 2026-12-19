@@ -1,0 +1,93 @@
+# FairVoice configuration. All paths are relative to the project root.
+project:
+  name: FairVoice
+  seeds: [0, 1, 2]          # every trained model is repeated for each seed
+  device: auto              # auto | cpu | mps | cuda
+
+data:
+  raw_dir: data/raw/crema_d
+  audio_subdir: AudioWAV
+  processed_dir: data/processed
+  base_url: https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/master
+  meta_url: https://raw.githubusercontent.com/CheyneyComputerScience/CREMA-D/master
+  sample_rate: 16000
+  max_seconds: 6.0          # longer clips are truncated (only outliers exceed 5 s)
+  min_seconds: 0.5          # shorter clips are excluded as corrupt
+  min_rms_db: -60.0         # near-silent clips are excluded as corrupt
+  trim_top_db: 40           # leading/trailing silence trimming threshold
+  emotions: [ANG, DIS, FEA, HAP, NEU, SAD]
+
+splits:
+  n_folds: 5                # speaker-independent cross-validation
+  val_fraction: 0.15        # fraction of training speakers held out for early stopping
+  seed: 42
+  stratify_by: [Sex, Race]  # speaker-level stratification
+
+features:
+  n_mfcc: 40
+  n_fft: 400                # 25 ms window
+  hop_length: 160           # 10 ms hop
+  n_mels: 64
+  fmin_f0: 60
+  fmax_f0: 500
+
+lstm:
+  feature_set: full         # mfcc | mfcc_delta | full | logmel
+  hidden_size: 128
+  num_layers: 2
+  bidirectional: true
+  dropout: 0.4               # selected on validation macro-F1 (scripts/tune_lstm.py, candidate T1)
+  lr: 0.001
+  weight_decay: 0.01         # selected (T1); T0 used 1e-4
+  batch_size: 64
+  max_epochs: 30
+  patience: 6
+  time_mask: 30             # SpecAugment-style time mask width (frames), training only (T1)
+  feat_mask: 16             # feature mask width, training only (T1)
+
+transformer:
+  backbones:
+    wavlm: microsoft/wavlm-base-plus
+    wav2vec2: facebook/wav2vec2-base
+  main_backbone: wavlm      # confirmed against validation results in the comparison stage
+  hidden: 256
+  dropout: 0.3
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 128
+  max_epochs: 60
+  patience: 10
+
+fairness:
+  attributes: [Sex, AgeGroup, Race, Ethnicity]
+  age_bins: [20, 30, 40, 50, 75]
+  n_bootstrap: 2000
+  n_permutations: 2000
+  min_group_speakers: 5     # groups with fewer actors are reported but excluded from gap measures
+
+explainability:
+  n_shap_clips: 600         # clips (stratified) for exact group-Shapley on the LSTM
+  n_band_clips: 240         # clips for frequency-band Shapley on both models
+  bands_hz: [[0, 300], [300, 1000], [1000, 2000], [2000, 4000], [4000, 8000]]
+  occlusion_ms: 200
+  ig_steps: 32
+
+mitigation:
+  # Chosen AFTER Experiment 4: demographic gaps were small (only the LSTM sex gap was nominally
+  # significant), whereas per-speaker accuracy varied widely (P90-P10 ~26-30 points) and tracked how
+  # recognisable each actor's portrayals are. Three variants target speaker-level disparity and one
+  # targets the sex gap directly.
+  rationale: >-
+    Experiment 4 found only one nominally significant demographic gap (LSTM, sex, women more accurate,
+    p = 0.024 before multiplicity correction; explained by speaker expressiveness in the regression) but a large spread of
+    per-speaker accuracy that tracks speaker expressiveness. Group DRO over speakers optimises the
+    worst-off training speakers without needing any attribute at inference; speaker-level feature
+    normalisation removes speaker-specific offsets (habitual pitch, loudness, timbre) using unlabelled
+    audio of the same speaker (all clips = optimistic upper bound; 12 random enrolment clips = more
+    realistic deployment setting). Group DRO over sex x emotion cells targets the sex gap directly.
+  variants:
+    - {method: groupdro, attribute: speaker}
+    - {method: speaker_norm}                # statistics from all of the speaker's clips (upper bound)
+    - {method: speaker_norm, n_enrol: 12}   # statistics from 12 random unlabelled enrolment clips
+    - {method: groupdro, attribute: Sex, with_class: true}   # targets the LSTM's nominal sex gap (p = 0.024)
+  groupdro_eta: 0.01

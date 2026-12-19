@@ -1,0 +1,61 @@
+{
+  "n_clips_listed": 7442,
+  "n_excluded": 1,
+  "excluded": [
+    {
+      "file": "1076_MTI_SAD_XX",
+      "duration": 2.56925,
+      "rms_db": -200.0,
+      "exclude_reason": "silent"
+    }
+  ],
+  "n_clips_used": 7441,
+  "n_speakers": 91,
+  "folds": {
+    "0": {
+      "speakers": 19,
+      "clips": 1552,
+      "train": 4911,
+      "val": 978,
+      "test": 1552,
+      "val_speakers": 12,
+      "train_speakers": 60
+    },
+    "1": {
+      "speakers": 18,
+      "clips": 1467,
+      "train": 4990,
+      "val": 984,
+      "test": 1467,
+      "val_speakers": 12,
+      "train_speakers": 61
+    },
+    "2": {
+      "speakers": 18,
+      "clips": 1476,
+      "train": 4982,
+      "val": 983,
+      "test": 1476,
+      "val_speakers": 12,
+      "train_speakers": 61
+    },
+    "3": {
+      "speakers": 18,
+      "clips": 1476,
+      "train": 4987,
+      "val": 978,
+      "test": 1476,
+      "val_speakers": 12,
+      "train_speakers": 61
+    },
+    "4": {
+      "speakers": 18,
+      "clips": 1470,
+      "train": 4993,
+      "val": 978,
+      "test": 1470,
+      "val_speakers": 12,
+      "train_speakers": 61
+    }
+  }
+}

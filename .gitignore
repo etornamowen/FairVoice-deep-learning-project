@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+# dataset (ODbL; download with run_pipeline.py --stages data) and large caches
+data/raw/crema_d/AudioWAV/
+data/processed/*.npz
+data/processed/*.npy
+# per-fold checkpoints of ablations are reproducible and large; main models are kept
+checkpoints/lstm_mfcc*/
+checkpoints/lstm_logmel/
+checkpoints/lstm_full_unidirectional/
+checkpoints/lstm_full_noaug/
+checkpoints/*_last/
+submission/
+*.zip
+~$*
+checkpoints/tune_lstm_*/
+results/experiment_logs/*_stdout.log
+scripts/_queue_gpu.sh

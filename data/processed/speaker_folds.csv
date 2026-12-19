@@ -1,0 +1,92 @@
+speaker,Sex,Race,fold,val_f0,val_f1,val_f2,val_f3,val_f4
+1001,Male,Caucasian,2,False,False,False,True,False
+1002,Female,Caucasian,1,False,False,True,False,False
+1003,Female,Caucasian,0,False,False,False,False,False
+1004,Female,Caucasian,0,False,False,True,False,False
+1005,Male,African American,3,False,False,False,False,True
+1006,Female,Caucasian,0,False,False,False,False,False
+1007,Female,African American,1,True,False,False,False,False
+1008,Female,Caucasian,0,False,False,False,False,False
+1009,Female,Caucasian,4,True,False,False,True,False
+1010,Female,Caucasian,2,False,False,False,False,False
+1011,Male,Caucasian,4,False,False,True,False,False
+1012,Female,Caucasian,3,False,True,False,False,False
+1013,Female,Caucasian,2,False,False,False,False,False
+1014,Male,Caucasian,0,False,False,False,False,False
+1015,Male,African American,4,True,False,False,False,False
+1016,Male,Caucasian,2,False,False,False,False,False
+1017,Male,Caucasian,1,True,False,False,False,False
+1018,Female,Caucasian,1,True,False,True,False,False
+1019,Male,Asian,1,False,False,False,False,True
+1020,Female,Caucasian,2,False,False,False,False,False
+1021,Female,Caucasian,4,False,True,True,False,False
+1022,Male,Caucasian,3,False,False,False,False,True
+1023,Male,Caucasian,3,True,False,False,False,False
+1024,Female,Caucasian,0,False,True,False,True,True
+1025,Female,Caucasian,4,False,False,False,False,False
+1026,Male,Caucasian,0,False,True,False,False,False
+1027,Male,Caucasian,4,False,True,False,False,False
+1028,Female,Caucasian,2,False,False,False,True,False
+1029,Female,African American,1,False,False,False,False,True
+1030,Female,African American,3,False,False,True,False,False
+1031,Male,Caucasian,1,False,False,False,False,False
+1032,Male,African American,1,True,False,True,False,False
+1033,Male,Caucasian,1,False,False,False,False,False
+1034,Male,Caucasian,0,False,False,False,False,False
+1035,Male,Caucasian,3,False,False,True,False,False
+1036,Male,African American,4,False,False,False,False,False
+1037,Female,Caucasian,2,False,False,False,False,True
+1038,Male,African American,1,False,False,False,False,False
+1039,Male,African American,3,False,False,False,False,False
+1040,Male,Caucasian,4,False,False,False,False,False
+1041,Male,Caucasian,1,False,False,False,False,True
+1042,Male,African American,3,False,False,True,False,True
+1043,Female,Caucasian,1,False,False,False,False,True
+1044,Male,Caucasian,2,False,False,False,False,False
+1045,Male,Asian,2,False,False,False,True,False
+1046,Female,Caucasian,3,False,False,False,False,False
+1047,Female,Unknown,2,False,False,False,False,False
+1048,Male,Caucasian,2,False,False,False,True,False
+1049,Female,Caucasian,1,False,False,False,False,False
+1050,Male,African American,4,False,False,False,False,False
+1051,Male,Caucasian,4,False,False,False,False,False
+1052,Female,Caucasian,4,False,False,False,False,False
+1053,Female,Caucasian,0,False,False,False,False,False
+1054,Female,Caucasian,1,False,False,False,False,False
+1055,Female,Caucasian,3,False,False,False,False,False
+1056,Female,African American,0,False,False,False,False,False
+1057,Male,Caucasian,1,True,False,False,True,True
+1058,Female,Caucasian,2,False,True,False,False,False
+1059,Male,African American,0,False,False,False,True,False
+1060,Female,African American,4,False,False,False,False,False
+1061,Female,African American,2,False,False,False,False,False
+1062,Male,Caucasian,0,False,False,True,False,True
+1063,Female,African American,0,False,False,False,True,False
+1064,Male,Caucasian,3,False,False,False,False,False
+1065,Male,Caucasian,2,False,True,False,False,False
+1066,Male,Caucasian,0,False,False,False,False,False
+1067,Male,Caucasian,0,False,False,False,False,False
+1068,Male,Caucasian,4,False,True,False,False,False
+1069,Male,Caucasian,3,False,False,False,False,False
+1070,Male,African American,0,False,True,False,False,False
+1071,Male,Caucasian,1,False,False,True,False,False
+1072,Female,Asian,4,False,False,False,False,False
+1073,Female,African American,2,False,True,False,False,False
+1074,Female,African American,3,False,False,False,False,False
+1075,Female,Caucasian,3,True,False,False,False,False
+1076,Female,Caucasian,1,False,False,False,False,False
+1077,Male,Caucasian,3,True,False,False,False,False
+1078,Female,Caucasian,3,False,False,False,False,False
+1079,Female,Caucasian,4,False,False,False,False,False
+1080,Male,African American,2,False,True,False,False,False
+1081,Male,Asian,3,True,True,True,False,False
+1082,Female,Caucasian,1,True,False,False,True,True
+1083,Male,African American,0,False,False,False,True,False
+1084,Female,Caucasian,4,False,False,False,False,False
+1085,Male,Asian,0,False,False,False,False,False
+1086,Male,Caucasian,2,False,False,False,True,False
+1087,Male,Caucasian,4,False,False,False,False,False
+1088,Male,African American,2,False,False,False,False,False
+1089,Female,Caucasian,3,False,False,False,False,False
+1090,Male,Asian,4,False,False,False,False,False
+1091,Female,Asian,0,False,False,False,False,False
