@@ -1,0 +1,40 @@
+{
+  "name": "wavlm_weighted__speaker_norm",
+  "kind": "emb",
+  "feature_set": "full",
+  "layer_mode": "weighted",
+  "mitigation": {
+    "method": "speaker_norm",
+    "attribute": null,
+    "with_class": false
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "trainable_params": 199955,
+  "train_seconds_total": 153.84157499996945,
+  "config": {
+    "backbones": {
+      "wavlm": "microsoft/wavlm-base-plus",
+      "wav2vec2": "facebook/wav2vec2-base"
+    },
+    "main_backbone": "wavlm",
+    "hidden": 256,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "max_epochs": 60,
+    "patience": 10
+  },
+  "device": "cpu"
+}

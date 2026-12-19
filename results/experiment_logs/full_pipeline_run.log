@@ -1,0 +1,178 @@
+15:48:03 | INFO | ==================== stage: data ====================
+15:48:03 | INFO | dataset present: 7442 WAV files in /Users/owenetornamdzeni-tutu/FairVoice/data/raw/crema_d/AudioWAV
+15:48:03 | INFO | split report: {'n_clips_listed': 7442, 'n_excluded': 1, 'n_clips_used': 7441, 'n_speakers': 91, 'folds': {'0': {'speakers': 19, 'clips': 1552, 'train': 4911, 'val': 978, 'test': 1552, 'val_speakers': 12, 'train_speakers': 60}, '1': {'speakers': 18, 'clips': 1467, 'train': 4990, 'val': 984, 'test': 1467, 'val_speakers': 12, 'train_speakers': 61}, '2': {'speakers': 18, 'clips': 1476, 'train': 4982, 'val': 983, 'test': 1476, 'val_speakers': 12, 'train_speakers': 61}, '3': {'speakers': 18, 'clips': 1476, 'train': 4987, 'val': 978, 'test': 1476, 'val_speakers': 12, 'train_speakers': 61}, '4': {'speakers': 18, 'clips': 1470, 'train': 4993, 'val': 978, 'test': 1470, 'val_speakers': 12, 'train_speakers': 61}}}
+15:48:03 | INFO | stage data finished in 0.1s
+15:48:03 | INFO | ==================== stage: eda ====================
+15:48:05 | INFO | stage eda finished in 2.1s
+15:48:05 | INFO | ==================== stage: features ====================
+15:48:05 | INFO | acoustic features: 7441 clips, dim 127, median 247 frames
+15:48:05 | INFO | stage features finished in 0.0s
+15:48:05 | INFO | ==================== stage: embeddings ====================
+15:48:05 | INFO | wavlm embeddings: (7441, 13, 768)
+15:48:05 | INFO | wav2vec2 embeddings: (7441, 13, 768)
+15:48:05 | INFO | stage embeddings finished in 0.2s
+15:48:05 | INFO | ==================== stage: train_lstm ====================
+15:48:05 | INFO | [lstm_full] cached predictions found, skipping training
+15:48:05 | INFO | [lstm_mfcc] cached predictions found, skipping training
+15:48:05 | INFO | [lstm_mfcc_delta] cached predictions found, skipping training
+15:48:05 | INFO | [lstm_logmel] cached predictions found, skipping training
+15:48:05 | INFO | stage train_lstm finished in 0.0s
+15:48:05 | INFO | ==================== stage: train_transformer ====================
+15:48:05 | INFO | [wavlm_weighted] cached predictions found, skipping training
+15:48:05 | INFO | [wav2vec2_weighted] cached predictions found, skipping training
+15:48:05 | INFO | [wavlm_last] cached predictions found, skipping training
+15:48:05 | INFO | [wav2vec2_last] cached predictions found, skipping training
+15:48:05 | INFO | stage train_transformer finished in 0.0s
+15:48:05 | INFO | ==================== stage: evaluate ====================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/248 [00:00<?, ?it/s]Loading weights: 100%|██████████| 248/248 [00:00<00:00, 52376.00it/s]
+/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 46201.94it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-base
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_q.bias               | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+15:48:14 | INFO | stage evaluate finished in 9.1s
+15:48:14 | INFO | ==================== stage: errors ====================
+15:48:15 | INFO | stage errors finished in 0.3s
+15:48:15 | INFO | ==================== stage: fairness ====================
+15:48:17 | INFO | [baseline] lstm_full gaps: {'Sex': np.float64(0.044), 'AgeGroup': np.float64(0.022), 'Race': np.float64(0.012), 'Ethnicity': np.float64(0.037)}
+15:48:18 | INFO | [baseline] wavlm_weighted gaps: {'Sex': np.float64(0.038), 'AgeGroup': np.float64(0.015), 'Race': np.float64(0.021), 'Ethnicity': np.float64(0.05)}
+15:48:20 | INFO | [baseline] wav2vec2_weighted gaps: {'Sex': np.float64(0.028), 'AgeGroup': np.float64(0.013), 'Race': np.float64(0.011), 'Ethnicity': np.float64(0.035)}
+15:48:20 | INFO | stage fairness finished in 5.5s
+15:48:20 | INFO | ==================== stage: explain ====================
+15:48:20 | INFO | explainability results cached; redrawing summary figures only (use --force to recompute)
+15:48:20 | INFO | stage explain finished in 0.2s
+15:48:20 | INFO | ==================== stage: mitigate ====================
+15:48:20 | INFO | [lstm_full__groupdro_speaker] cached predictions found, skipping training
+15:48:20 | INFO | [lstm_full__speaker_norm] cached predictions found, skipping training
+15:48:20 | INFO | [lstm_full__speaker_norm_enrol12] cached predictions found, skipping training
+15:48:20 | INFO | [lstm_full__groupdro_Sex_x_class] cached predictions found, skipping training
+15:48:20 | INFO | [wavlm_weighted__groupdro_speaker] cached predictions found, skipping training
+15:48:20 | INFO | [wavlm_weighted__speaker_norm] cached predictions found, skipping training
+15:48:20 | INFO | [wavlm_weighted__speaker_norm_enrol12] cached predictions found, skipping training
+15:48:20 | INFO | [wavlm_weighted__groupdro_Sex_x_class] cached predictions found, skipping training
+15:48:20 | ERROR | pipeline failed:
+Traceback (most recent call last):
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/scope.py", line 231, in resolve
+    return self.scope[key]
+           ~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15/Frameworks/Python.framework/Versions/3.11/lib/python3.11/collections/__init__.py", line 1006, in __getitem__
+    return self.__missing__(key)            # support subclasses that define __missing__
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15/Frameworks/Python.framework/Versions/3.11/lib/python3.11/collections/__init__.py", line 998, in __missing__
+    raise KeyError(key)
+KeyError: 'preds'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/scope.py", line 246, in resolve
+    return self.temps[key]
+           ~~~~~~~~~~^^^^^
+KeyError: 'preds'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/owenetornamdzeni-tutu/FairVoice/run_pipeline.py", line 48, in main
+    run(cfg, stages, force=a.force)
+  File "/Users/owenetornamdzeni-tutu/FairVoice/src/pipeline.py", line 180, in run
+    STAGES[s](ctx)
+  File "/Users/owenetornamdzeni-tutu/FairVoice/src/pipeline.py", line 152, in stage_mitigate
+    run_mitigation(ctx)
+  File "/Users/owenetornamdzeni-tutu/FairVoice/src/mitigation/run.py", line 56, in run_mitigation
+    base_preds = {n: ctx.preds(b).query("seed in @preds[@n].seed.unique()") for n, (b, _) in variants.items()}
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/src/mitigation/run.py", line 56, in <dictcomp>
+    base_preds = {n: ctx.preds(b).query("seed in @preds[@n].seed.unique()") for n, (b, _) in variants.items()}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/frame.py", line 5227, in query
+    res = self.eval(
+          ^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/frame.py", line 5437, in eval
+    return _eval(expr, inplace=inplace, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/eval.py", line 416, in eval
+    parsed_expr = Expr(expr, engine=engine, parser=parser, env=env)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 848, in __init__
+    self.terms = self.parse()
+                 ^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 867, in parse
+    return self._visitor.visit(self.expr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 426, in visit_Module
+    return self.visit(expr, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 429, in visit_Expr
+    return self.visit(node.value, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 758, in visit_Compare
+    return self.visit(binop)
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 541, in visit_BinOp
+    op, op_class, left, right = self._maybe_transform_eq_ne(node)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 462, in _maybe_transform_eq_ne
+    right = self.visit(node.right, side="right")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 682, in visit_Call
+    res = self.visit_Attribute(node.func)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 663, in visit_Attribute
+    visited_value = self.visit(value)
+                    ^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 663, in visit_Attribute
+    visited_value = self.visit(value)
+                    ^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 582, in visit_Subscript
+    value = self.visit(node.value)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 420, in visit
+    return visitor(node, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/expr.py", line 551, in visit_Name
+    return self.term_type(node.id, self.env, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/ops.py", line 95, in __init__
+    self._value = self._resolve_name()
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/ops.py", line 121, in _resolve_name
+    res = self.env.resolve(local_name, is_local=is_local)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/pandas/core/computation/scope.py", line 248, in resolve
+    raise UndefinedVariableError(key, is_local) from err
+pandas.errors.UndefinedVariableError: local variable 'preds' is not defined
+

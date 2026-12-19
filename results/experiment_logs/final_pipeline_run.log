@@ -1,0 +1,94 @@
+16:00:54 | INFO | ==================== stage: data ====================
+16:00:54 | INFO | dataset present: 7442 WAV files in /Users/owenetornamdzeni-tutu/FairVoice/data/raw/crema_d/AudioWAV
+16:00:54 | INFO | split report: {'n_clips_listed': 7442, 'n_excluded': 1, 'n_clips_used': 7441, 'n_speakers': 91, 'folds': {'0': {'speakers': 19, 'clips': 1552, 'train': 4911, 'val': 978, 'test': 1552, 'val_speakers': 12, 'train_speakers': 60}, '1': {'speakers': 18, 'clips': 1467, 'train': 4990, 'val': 984, 'test': 1467, 'val_speakers': 12, 'train_speakers': 61}, '2': {'speakers': 18, 'clips': 1476, 'train': 4982, 'val': 983, 'test': 1476, 'val_speakers': 12, 'train_speakers': 61}, '3': {'speakers': 18, 'clips': 1476, 'train': 4987, 'val': 978, 'test': 1476, 'val_speakers': 12, 'train_speakers': 61}, '4': {'speakers': 18, 'clips': 1470, 'train': 4993, 'val': 978, 'test': 1470, 'val_speakers': 12, 'train_speakers': 61}}}
+16:00:54 | INFO | stage data finished in 0.0s
+16:00:54 | INFO | ==================== stage: eda ====================
+16:00:56 | INFO | stage eda finished in 1.6s
+16:00:56 | INFO | ==================== stage: features ====================
+16:00:56 | INFO | acoustic features: 7441 clips, dim 127, median 247 frames
+16:00:56 | INFO | stage features finished in 0.0s
+16:00:56 | INFO | ==================== stage: embeddings ====================
+16:00:56 | INFO | wavlm embeddings: (7441, 13, 768)
+16:00:56 | INFO | wav2vec2 embeddings: (7441, 13, 768)
+16:00:56 | INFO | stage embeddings finished in 0.1s
+16:00:56 | INFO | ==================== stage: train_lstm ====================
+16:00:56 | INFO | [lstm_full] cached predictions found, skipping training
+16:00:56 | INFO | [lstm_mfcc] cached predictions found, skipping training
+16:00:56 | INFO | [lstm_mfcc_delta] cached predictions found, skipping training
+16:00:56 | INFO | [lstm_logmel] cached predictions found, skipping training
+16:00:56 | INFO | stage train_lstm finished in 0.0s
+16:00:56 | INFO | ==================== stage: train_transformer ====================
+16:00:56 | INFO | [wavlm_weighted] cached predictions found, skipping training
+16:00:56 | INFO | [wav2vec2_weighted] cached predictions found, skipping training
+16:00:56 | INFO | [wavlm_last] cached predictions found, skipping training
+16:00:56 | INFO | [wav2vec2_last] cached predictions found, skipping training
+16:00:56 | INFO | stage train_transformer finished in 0.0s
+16:00:56 | INFO | ==================== stage: evaluate ====================
+Loading weights:   0%|          | 0/248 [00:00<?, ?it/s]Loading weights: 100%|██████████| 248/248 [00:00<00:00, 57062.23it/s]
+/Users/owenetornamdzeni-tutu/FairVoice/.venv/lib/python3.11/site-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 53812.36it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-base
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_q.bias               | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+16:01:06 | INFO | stage evaluate finished in 9.3s
+16:01:06 | INFO | ==================== stage: errors ====================
+16:01:06 | INFO | stage errors finished in 0.2s
+16:01:06 | INFO | ==================== stage: fairness ====================
+16:01:08 | INFO | [baseline] lstm_full gaps: {'Sex': np.float64(0.044), 'AgeGroup': np.float64(0.022), 'Race': np.float64(0.012), 'Ethnicity': np.float64(0.037)}
+16:01:09 | INFO | [baseline] wavlm_weighted gaps: {'Sex': np.float64(0.038), 'AgeGroup': np.float64(0.015), 'Race': np.float64(0.021), 'Ethnicity': np.float64(0.05)}
+16:01:11 | INFO | [baseline] wav2vec2_weighted gaps: {'Sex': np.float64(0.028), 'AgeGroup': np.float64(0.013), 'Race': np.float64(0.011), 'Ethnicity': np.float64(0.035)}
+16:01:11 | INFO | stage fairness finished in 5.3s
+16:01:11 | INFO | ==================== stage: explain ====================
+16:01:11 | INFO | explainability results cached; redrawing summary figures only (use --force to recompute)
+16:01:11 | INFO | stage explain finished in 0.2s
+16:01:11 | INFO | ==================== stage: mitigate ====================
+16:01:11 | INFO | [lstm_full__groupdro_speaker] cached predictions found, skipping training
+16:01:11 | INFO | [lstm_full__speaker_norm] cached predictions found, skipping training
+16:01:11 | INFO | [lstm_full__speaker_norm_enrol12] cached predictions found, skipping training
+16:01:11 | INFO | [lstm_full__groupdro_Sex_x_class] cached predictions found, skipping training
+16:01:11 | INFO | [wavlm_weighted__groupdro_speaker] cached predictions found, skipping training
+16:01:11 | INFO | [wavlm_weighted__speaker_norm] cached predictions found, skipping training
+16:01:11 | INFO | [wavlm_weighted__speaker_norm_enrol12] cached predictions found, skipping training
+16:01:11 | INFO | [wavlm_weighted__groupdro_Sex_x_class] cached predictions found, skipping training
+16:01:13 | INFO | [mitigation] lstm_full__groupdro_speaker gaps: {'Sex': np.float64(0.051), 'AgeGroup': np.float64(0.032), 'Race': np.float64(0.009), 'Ethnicity': np.float64(0.033)}
+16:01:15 | INFO | [mitigation] lstm_full__speaker_norm gaps: {'Sex': np.float64(0.046), 'AgeGroup': np.float64(0.03), 'Race': np.float64(0.026), 'Ethnicity': np.float64(0.015)}
+16:01:17 | INFO | [mitigation] lstm_full__speaker_norm_enrol12 gaps: {'Sex': np.float64(0.042), 'AgeGroup': np.float64(0.039), 'Race': np.float64(0.013), 'Ethnicity': np.float64(0.037)}
+16:01:18 | INFO | [mitigation] lstm_full__groupdro_Sex_x_class gaps: {'Sex': np.float64(0.03), 'AgeGroup': np.float64(0.037), 'Race': np.float64(0.021), 'Ethnicity': np.float64(0.03)}
+16:01:20 | INFO | [mitigation] wavlm_weighted__groupdro_speaker gaps: {'Sex': np.float64(0.041), 'AgeGroup': np.float64(0.013), 'Race': np.float64(0.02), 'Ethnicity': np.float64(0.051)}
+16:01:22 | INFO | [mitigation] wavlm_weighted__speaker_norm gaps: {'Sex': np.float64(0.03), 'AgeGroup': np.float64(0.047), 'Race': np.float64(0.023), 'Ethnicity': np.float64(0.034)}
+16:01:23 | INFO | [mitigation] wavlm_weighted__speaker_norm_enrol12 gaps: {'Sex': np.float64(0.032), 'AgeGroup': np.float64(0.065), 'Race': np.float64(0.013), 'Ethnicity': np.float64(0.017)}
+16:01:25 | INFO | [mitigation] wavlm_weighted__groupdro_Sex_x_class gaps: {'Sex': np.float64(0.03), 'AgeGroup': np.float64(0.021), 'Race': np.float64(0.024), 'Ethnicity': np.float64(0.046)}
+16:01:27 | INFO | [mitigation_baselines] lstm_full::seeds0 gaps: {'Sex': np.float64(0.047), 'AgeGroup': np.float64(0.025), 'Race': np.float64(0.023), 'Ethnicity': np.float64(0.035)}
+16:01:28 | INFO | [mitigation_baselines] wavlm_weighted::seeds0-1-2 gaps: {'Sex': np.float64(0.038), 'AgeGroup': np.float64(0.015), 'Race': np.float64(0.021), 'Ethnicity': np.float64(0.05)}
+16:01:29 | INFO | lstm_full__groupdro_speaker: acc 0.5880 -> 0.5655 | P90-P10 0.268 -> 0.232 | worst decile 0.401 -> 0.436
+16:01:29 | INFO | lstm_full__speaker_norm: acc 0.5880 -> 0.6464 | P90-P10 0.268 -> 0.201 | worst decile 0.401 -> 0.534
+16:01:29 | INFO | lstm_full__speaker_norm_enrol12: acc 0.5880 -> 0.6147 | P90-P10 0.268 -> 0.256 | worst decile 0.401 -> 0.504
+16:01:29 | INFO | lstm_full__groupdro_Sex_x_class: acc 0.5880 -> 0.5889 | P90-P10 0.268 -> 0.268 | worst decile 0.401 -> 0.436
+16:01:30 | INFO | wavlm_weighted__groupdro_speaker: acc 0.7262 -> 0.7067 | P90-P10 0.297 -> 0.289 | worst decile 0.513 -> 0.505
+16:01:30 | INFO | wavlm_weighted__speaker_norm: acc 0.7262 -> 0.8290 | P90-P10 0.297 -> 0.179 | worst decile 0.513 -> 0.734
+16:01:30 | INFO | wavlm_weighted__speaker_norm_enrol12: acc 0.7262 -> 0.7951 | P90-P10 0.297 -> 0.207 | worst decile 0.513 -> 0.695
+16:01:31 | INFO | wavlm_weighted__groupdro_Sex_x_class: acc 0.7262 -> 0.7189 | P90-P10 0.297 -> 0.272 | worst decile 0.513 -> 0.525
+16:01:31 | INFO | stage mitigate finished in 19.3s
+16:01:31 | INFO | ==================== stage: robustness ====================
+16:01:32 | INFO | stage robustness finished in 1.0s
+16:01:32 | INFO | ==================== stage: summary ====================
+16:01:32 | INFO | stage summary finished in 0.0s
+16:01:32 | INFO | running /Users/owenetornamdzeni-tutu/FairVoice/.venv/bin/python scripts/execute_notebook.py
+wrote /Users/owenetornamdzeni-tutu/FairVoice/notebooks/FairVoice_Research.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+executed 21 code cells, 0 errors
+16:01:41 | INFO | running /Users/owenetornamdzeni-tutu/FairVoice/.venv/bin/python reports/build_report.py
+figures 12, tables 6, references 32; PDF pages 15; Word pages 14
+16:01:44 | INFO | pipeline complete

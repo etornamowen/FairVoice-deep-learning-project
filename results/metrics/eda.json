@@ -1,0 +1,167 @@
+{
+  "n_clips": 7441,
+  "n_speakers": 91,
+  "emotion_counts": {
+    "ANG": 1271,
+    "DIS": 1271,
+    "FEA": 1271,
+    "HAP": 1271,
+    "NEU": 1087,
+    "SAD": 1270
+  },
+  "intensity_counts": {
+    "XX": 6076,
+    "LO": 455,
+    "MD": 455,
+    "HI": 455
+  },
+  "sentence_counts": {
+    "IEO": 1456,
+    "IOM": 546,
+    "IWW": 546,
+    "TAI": 546,
+    "IWL": 546,
+    "DFA": 546,
+    "TSI": 546,
+    "TIE": 545,
+    "ITS": 545,
+    "ITH": 540,
+    "WSI": 540,
+    "MTI": 539
+  },
+  "speakers_by": {
+    "Sex": {
+      "Male": 48,
+      "Female": 43
+    },
+    "AgeGroup": {
+      "20-29": 34,
+      "30-39": 23,
+      "50+": 18,
+      "40-49": 16
+    },
+    "Race": {
+      "Caucasian": 61,
+      "African American": 22,
+      "Asian": 7,
+      "Unknown": 1
+    },
+    "Ethnicity": {
+      "Not Hispanic": 81,
+      "Hispanic": 10
+    }
+  },
+  "clips_by": {
+    "Sex": {
+      "Male": 3930,
+      "Female": 3511
+    },
+    "AgeGroup": {
+      "20-29": 2773,
+      "30-39": 1886,
+      "50+": 1476,
+      "40-49": 1306
+    },
+    "Race": {
+      "Caucasian": 4987,
+      "African American": 1804,
+      "Asian": 568,
+      "Unknown": 82
+    },
+    "Ethnicity": {
+      "Not Hispanic": 6621,
+      "Hispanic": 820
+    }
+  },
+  "age": {
+    "min": 20,
+    "max": 74,
+    "mean": 36.42857142857143,
+    "median": 33.0
+  },
+  "duration": {
+    "count": 7441.0,
+    "mean": 2.542880123639296,
+    "std": 0.5060125015306496,
+    "min": 1.2679375,
+    "25%": 2.2021875,
+    "50%": 2.5025,
+    "75%": 2.8361875,
+    "max": 5.005
+  },
+  "clips_per_speaker": {
+    "count": 91.0,
+    "mean": 81.76923076923077,
+    "std": 1.0962250689112163,
+    "min": 76.0,
+    "25%": 82.0,
+    "50%": 82.0,
+    "75%": 82.0,
+    "max": 82.0
+  },
+  "human_audio_accuracy": 0.3968546893086606,
+  "human_audio_accuracy_by_emotion": {
+    "ANG": 0.527191608112143,
+    "DIS": 0.28602215818974275,
+    "FEA": 0.32015558530113997,
+    "HAP": 0.28974211600096733,
+    "NEU": 0.761531997594555,
+    "SAD": 0.24916203656361138
+  },
+  "human_audio_accuracy_by_sex": {
+    "Female": 0.42041036355334277,
+    "Male": 0.37581042155469635
+  },
+  "human_audio_accuracy_by_race": {
+    "African American": 0.4050107505207283,
+    "Asian": 0.3693596554071906,
+    "Caucasian": 0.39668932876271956,
+    "Unknown": 0.41793149262661455
+  },
+  "snr_proxy_db": {
+    "count": 7441.0,
+    "mean": 22.06250936410517,
+    "std": 7.596609196885699,
+    "min": 4.97808313369751,
+    "25%": 16.403005599975586,
+    "50%": 20.91429901123047,
+    "75%": 27.175785064697266,
+    "max": 56.602291107177734
+  },
+  "clipping_clips": 246,
+  "imbalance_ratio": 1.1692732290708372,
+  "race_by_sex": {
+    "Female": {
+      "African American": 9,
+      "Asian": 2,
+      "Caucasian": 31,
+      "Unknown": 1
+    },
+    "Male": {
+      "African American": 13,
+      "Asian": 5,
+      "Caucasian": 30,
+      "Unknown": 0
+    }
+  },
+  "mean_f0_by_sex": {
+    "Female": 196.25486755371094,
+    "Male": 148.4923553466797
+  },
+  "mean_f0_by_emotion": {
+    "ANG": 219.08673095703125,
+    "DIS": 156.2735137939453,
+    "FEA": 177.6398468017578,
+    "HAP": 199.72982788085938,
+    "NEU": 152.74290466308594,
+    "SAD": 144.93899536132812
+  },
+  "energy_range_by_emotion": {
+    "ANG": 3.6985864639282227,
+    "DIS": 2.2698585987091064,
+    "FEA": 2.4842967987060547,
+    "HAP": 2.943603277206421,
+    "NEU": 2.3185431957244873,
+    "SAD": 1.8029866218566895
+  }
+}

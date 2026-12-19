@@ -1,0 +1,31 @@
+15:50:55 | INFO | ==================== stage: mitigate ====================
+15:50:56 | INFO | [lstm_full__groupdro_speaker] cached predictions found, skipping training
+15:50:56 | INFO | [lstm_full__speaker_norm] cached predictions found, skipping training
+15:50:56 | INFO | [lstm_full__speaker_norm_enrol12] cached predictions found, skipping training
+15:50:56 | INFO | [lstm_full__groupdro_Sex_x_class] cached predictions found, skipping training
+15:50:56 | INFO | [wavlm_weighted__groupdro_speaker] cached predictions found, skipping training
+15:50:56 | INFO | [wavlm_weighted__speaker_norm] cached predictions found, skipping training
+15:50:56 | INFO | [wavlm_weighted__speaker_norm_enrol12] cached predictions found, skipping training
+15:50:56 | INFO | [wavlm_weighted__groupdro_Sex_x_class] cached predictions found, skipping training
+15:50:58 | INFO | [mitigation] lstm_full__groupdro_speaker gaps: {'Sex': np.float64(0.051), 'AgeGroup': np.float64(0.032), 'Race': np.float64(0.009), 'Ethnicity': np.float64(0.033)}
+15:50:59 | INFO | [mitigation] lstm_full__speaker_norm gaps: {'Sex': np.float64(0.046), 'AgeGroup': np.float64(0.03), 'Race': np.float64(0.026), 'Ethnicity': np.float64(0.015)}
+15:51:01 | INFO | [mitigation] lstm_full__speaker_norm_enrol12 gaps: {'Sex': np.float64(0.042), 'AgeGroup': np.float64(0.039), 'Race': np.float64(0.013), 'Ethnicity': np.float64(0.037)}
+15:51:03 | INFO | [mitigation] lstm_full__groupdro_Sex_x_class gaps: {'Sex': np.float64(0.03), 'AgeGroup': np.float64(0.037), 'Race': np.float64(0.021), 'Ethnicity': np.float64(0.03)}
+15:51:04 | INFO | [mitigation] wavlm_weighted__groupdro_speaker gaps: {'Sex': np.float64(0.041), 'AgeGroup': np.float64(0.013), 'Race': np.float64(0.02), 'Ethnicity': np.float64(0.051)}
+15:51:06 | INFO | [mitigation] wavlm_weighted__speaker_norm gaps: {'Sex': np.float64(0.03), 'AgeGroup': np.float64(0.047), 'Race': np.float64(0.023), 'Ethnicity': np.float64(0.034)}
+15:51:08 | INFO | [mitigation] wavlm_weighted__speaker_norm_enrol12 gaps: {'Sex': np.float64(0.032), 'AgeGroup': np.float64(0.065), 'Race': np.float64(0.013), 'Ethnicity': np.float64(0.017)}
+15:51:09 | INFO | [mitigation] wavlm_weighted__groupdro_Sex_x_class gaps: {'Sex': np.float64(0.03), 'AgeGroup': np.float64(0.021), 'Race': np.float64(0.024), 'Ethnicity': np.float64(0.046)}
+15:51:11 | INFO | [mitigation_baselines] lstm_full::seeds0 gaps: {'Sex': np.float64(0.047), 'AgeGroup': np.float64(0.025), 'Race': np.float64(0.023), 'Ethnicity': np.float64(0.035)}
+15:51:13 | INFO | [mitigation_baselines] wavlm_weighted::seeds0-1-2 gaps: {'Sex': np.float64(0.038), 'AgeGroup': np.float64(0.015), 'Race': np.float64(0.021), 'Ethnicity': np.float64(0.05)}
+15:51:13 | INFO | lstm_full__groupdro_speaker: acc 0.5880 -> 0.5655 | P90-P10 0.268 -> 0.232 | worst decile 0.401 -> 0.436
+15:51:13 | INFO | lstm_full__speaker_norm: acc 0.5880 -> 0.6464 | P90-P10 0.268 -> 0.201 | worst decile 0.401 -> 0.534
+15:51:13 | INFO | lstm_full__speaker_norm_enrol12: acc 0.5880 -> 0.6147 | P90-P10 0.268 -> 0.256 | worst decile 0.401 -> 0.504
+15:51:13 | INFO | lstm_full__groupdro_Sex_x_class: acc 0.5880 -> 0.5889 | P90-P10 0.268 -> 0.268 | worst decile 0.401 -> 0.436
+15:51:14 | INFO | wavlm_weighted__groupdro_speaker: acc 0.7262 -> 0.7067 | P90-P10 0.297 -> 0.289 | worst decile 0.513 -> 0.505
+15:51:14 | INFO | wavlm_weighted__speaker_norm: acc 0.7262 -> 0.8290 | P90-P10 0.297 -> 0.179 | worst decile 0.513 -> 0.734
+15:51:14 | INFO | wavlm_weighted__speaker_norm_enrol12: acc 0.7262 -> 0.7951 | P90-P10 0.297 -> 0.207 | worst decile 0.513 -> 0.695
+15:51:15 | INFO | wavlm_weighted__groupdro_Sex_x_class: acc 0.7262 -> 0.7189 | P90-P10 0.297 -> 0.272 | worst decile 0.513 -> 0.525
+15:51:15 | INFO | stage mitigate finished in 19.5s
+15:51:15 | INFO | ==================== stage: summary ====================
+15:51:15 | INFO | stage summary finished in 0.0s
+15:51:15 | INFO | pipeline complete

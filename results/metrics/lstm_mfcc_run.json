@@ -1,0 +1,34 @@
+{
+  "name": "lstm_mfcc",
+  "kind": "lstm",
+  "feature_set": "mfcc",
+  "layer_mode": "weighted",
+  "mitigation": null,
+  "seeds": [
+    0
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "trainable_params": 752134,
+  "train_seconds_total": 1007.93004495895,
+  "config": {
+    "feature_set": "full",
+    "hidden_size": 128,
+    "num_layers": 2,
+    "bidirectional": true,
+    "dropout": 0.4,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "max_epochs": 30,
+    "patience": 6,
+    "time_mask": 30,
+    "feat_mask": 16
+  },
+  "device": "mps"
+}

@@ -1,0 +1,292 @@
+10:35:03 | INFO | downloading 2998 missing WAV files from the official CREMA-D repository
+10:42:10 | INFO | extracting acoustic features for 1621 clips
+10:42:13 | INFO | extracting acoustic features for 1621 clips
+10:42:13 | INFO | extracting acoustic features for 1621 clips
+10:42:13 | INFO | extracting acoustic features for 1621 clips
+10:42:13 | INFO | extracting acoustic features for 1621 clips
+10:42:13 | INFO | extracting acoustic features for 1621 clips
+10:42:13 | INFO | extracting acoustic features for 1621 clips
+10:42:13 | INFO | extracting acoustic features for 1621 clips
+10:42:13 | INFO | extracting acoustic features for 1621 clips
+10:42:25 | INFO | extracting acoustic features for 1621 clips
+10:43:53 | INFO | smoke_lstm seed0 fold0: 3 epochs, best val macro-F1 0.2600 (54.9s)
+10:44:26 | INFO | smoke_mit seed0 fold0: 2 epochs, best val macro-F1 0.2336 (32.0s)
+10:46:12 | INFO | extracting acoustic features for 1621 clips
+10:46:23 | INFO | smoke_lstm seed0 fold0: 3 epochs, best val macro-F1 0.2227 (4.6s)
+10:46:25 | INFO | smoke_mit seed0 fold0: 2 epochs, best val macro-F1 0.2095 (2.2s)
+11:01:31 | INFO | ==================== stage: data ====================
+11:01:31 | INFO | dataset present: 7442 WAV files in /Users/owenetornamdzeni-tutu/FairVoice/data/raw/crema_d/AudioWAV
+11:01:33 | INFO | manifest: 7441 clips used, 1 excluded, 91 speakers
+11:01:33 | INFO | split report: {'n_clips_listed': 7442, 'n_excluded': 1, 'n_clips_used': 7441, 'n_speakers': 91, 'folds': {'0': {'speakers': 19, 'clips': 1552, 'train': 4911, 'val': 978, 'test': 1552, 'val_speakers': 12, 'train_speakers': 60}, '1': {'speakers': 18, 'clips': 1467, 'train': 4990, 'val': 984, 'test': 1467, 'val_speakers': 12, 'train_speakers': 61}, '2': {'speakers': 18, 'clips': 1476, 'train': 4982, 'val': 983, 'test': 1476, 'val_speakers': 12, 'train_speakers': 61}, '3': {'speakers': 18, 'clips': 1476, 'train': 4987, 'val': 978, 'test': 1476, 'val_speakers': 12, 'train_speakers': 61}, '4': {'speakers': 18, 'clips': 1470, 'train': 4993, 'val': 978, 'test': 1470, 'val_speakers': 12, 'train_speakers': 61}}}
+11:01:33 | INFO | stage data finished in 2.1s
+11:01:33 | INFO | ==================== stage: eda ====================
+11:01:33 | INFO | extracting acoustic features for 7441 clips
+11:01:45 | INFO | stage eda finished in 11.9s
+11:01:45 | INFO | ==================== stage: features ====================
+11:01:45 | INFO | acoustic features: 7441 clips, dim 127, median 247 frames
+11:01:45 | INFO | stage features finished in 0.0s
+11:01:45 | INFO | pipeline complete
+11:02:16 | INFO | ==================== stage: train_lstm ====================
+11:03:59 | INFO | extracting wavlm embeddings (microsoft/wavlm-base-plus, 94.4M params) for 7441 clips on mps
+11:04:03 | INFO |   wavlm: 0 / 7441
+11:04:43 | INFO |   wavlm: 1000 / 7441
+11:05:24 | INFO |   wavlm: 2000 / 7441
+11:06:10 | INFO |   wavlm: 3000 / 7441
+11:07:09 | INFO |   wavlm: 4000 / 7441
+11:08:10 | INFO |   wavlm: 5000 / 7441
+11:09:12 | INFO |   wavlm: 6000 / 7441
+11:10:07 | INFO |   wavlm: 7000 / 7441
+11:12:03 | INFO | ==================== stage: train_lstm ====================
+11:14:43 | INFO | lstm_full seed0 fold0: 30 epochs, best val macro-F1 0.5440 (157.2s)
+11:17:03 | INFO | wavlm_weighted seed0 fold0: 48 epochs, best val macro-F1 0.6629 (9.5s)
+11:17:08 | INFO | wavlm_weighted seed0 fold1: 27 epochs, best val macro-F1 0.7729 (5.3s)
+11:17:13 | INFO | wavlm_weighted seed0 fold2: 27 epochs, best val macro-F1 0.7401 (5.3s)
+11:17:15 | INFO | lstm_full seed0 fold1: 25 epochs, best val macro-F1 0.6267 (149.3s)
+11:17:21 | INFO | wavlm_weighted seed0 fold3: 45 epochs, best val macro-F1 0.6732 (7.5s)
+11:17:30 | INFO | wavlm_weighted seed0 fold4: 48 epochs, best val macro-F1 0.7201 (9.0s)
+11:17:37 | INFO | wavlm_weighted seed1 fold0: 35 epochs, best val macro-F1 0.6545 (7.0s)
+11:17:45 | INFO | wavlm_weighted seed1 fold1: 40 epochs, best val macro-F1 0.7802 (7.8s)
+11:17:49 | INFO | wavlm_weighted seed1 fold2: 20 epochs, best val macro-F1 0.7437 (3.9s)
+11:17:56 | INFO | wavlm_weighted seed1 fold3: 37 epochs, best val macro-F1 0.6717 (7.1s)
+11:18:02 | INFO | wavlm_weighted seed1 fold4: 29 epochs, best val macro-F1 0.7102 (5.7s)
+11:18:07 | INFO | wavlm_weighted seed2 fold0: 26 epochs, best val macro-F1 0.6551 (4.9s)
+11:18:11 | INFO | wavlm_weighted seed2 fold1: 18 epochs, best val macro-F1 0.7681 (3.5s)
+11:18:14 | INFO | wavlm_weighted seed2 fold2: 18 epochs, best val macro-F1 0.7422 (3.5s)
+11:18:20 | INFO | wavlm_weighted seed2 fold3: 32 epochs, best val macro-F1 0.6724 (6.1s)
+11:18:29 | INFO | wavlm_weighted seed2 fold4: 43 epochs, best val macro-F1 0.7251 (8.5s)
+11:18:35 | INFO | wavlm_last seed0 fold0: 38 epochs, best val macro-F1 0.6088 (5.8s)
+11:18:39 | INFO | wavlm_last seed0 fold1: 26 epochs, best val macro-F1 0.7242 (3.8s)
+11:18:43 | INFO | wavlm_last seed0 fold2: 26 epochs, best val macro-F1 0.6960 (3.9s)
+11:18:46 | INFO | wavlm_last seed0 fold3: 21 epochs, best val macro-F1 0.6226 (3.0s)
+11:18:52 | INFO | wavlm_last seed0 fold4: 38 epochs, best val macro-F1 0.6128 (5.7s)
+11:20:17 | INFO | lstm_full seed0 fold2: 27 epochs, best val macro-F1 0.5924 (178.7s)
+11:22:43 | INFO | lstm_full seed0 fold3: 24 epochs, best val macro-F1 0.5348 (142.9s)
+11:25:45 | INFO | lstm_full seed0 fold4: 30 epochs, best val macro-F1 0.5641 (179.6s)
+11:28:37 | INFO | lstm_full seed1 fold0: 29 epochs, best val macro-F1 0.5335 (169.9s)
+11:31:13 | INFO | lstm_full seed1 fold1: 25 epochs, best val macro-F1 0.6429 (153.0s)
+11:33:37 | INFO | lstm_full seed1 fold2: 23 epochs, best val macro-F1 0.5748 (141.8s)
+11:35:18 | INFO | lstm_full seed1 fold3: 16 epochs, best val macro-F1 0.4978 (97.9s)
+11:38:37 | INFO | lstm_full seed1 fold4: 30 epochs, best val macro-F1 0.5570 (194.9s)
+11:40:54 | INFO | lstm_full seed2 fold0: 22 epochs, best val macro-F1 0.5220 (133.8s)
+11:44:03 | INFO | lstm_full seed2 fold1: 30 epochs, best val macro-F1 0.6377 (186.6s)
+11:47:13 | INFO | lstm_full seed2 fold2: 30 epochs, best val macro-F1 0.5863 (187.0s)
+11:50:24 | INFO | lstm_full seed2 fold3: 30 epochs, best val macro-F1 0.5235 (187.9s)
+11:53:53 | INFO | lstm_full seed2 fold4: 30 epochs, best val macro-F1 0.5768 (203.8s)
+11:56:07 | INFO | [peek] wavlm_weighted gaps: {'Sex': np.float64(0.038), 'AgeGroup': np.float64(0.015), 'Race': np.float64(0.021), 'Ethnicity': np.float64(0.05)}
+11:58:22 | INFO | tune_lstm_T0 seed0 fold0: 30 epochs, best val macro-F1 0.5440 (157.9s)
+12:01:11 | INFO | tune_lstm_T0 seed0 fold1: 25 epochs, best val macro-F1 0.6267 (166.8s)
+12:04:07 | INFO | extracting wav2vec2 embeddings (facebook/wav2vec2-base, 94.4M params) for 7441 clips on mps
+12:04:09 | INFO | tune_lstm_T0 seed0 fold2: 27 epochs, best val macro-F1 0.5924 (175.3s)
+12:04:10 | INFO |   wav2vec2: 0 / 7441
+12:05:07 | INFO |   wav2vec2: 1000 / 7441
+12:06:09 | INFO |   wav2vec2: 2000 / 7441
+12:07:12 | INFO |   wav2vec2: 3000 / 7441
+12:08:16 | INFO |   wav2vec2: 4000 / 7441
+12:09:01 | INFO | tune_lstm_T0 seed0 fold3: 24 epochs, best val macro-F1 0.5348 (287.4s)
+12:09:23 | INFO |   wav2vec2: 5000 / 7441
+12:10:34 | INFO |   wav2vec2: 6000 / 7441
+12:11:48 | INFO |   wav2vec2: 7000 / 7441
+12:12:33 | INFO | wav2vec2_weighted seed0 fold0: 27 epochs, best val macro-F1 0.6363 (6.2s)
+12:12:41 | INFO | wav2vec2_weighted seed0 fold1: 28 epochs, best val macro-F1 0.7444 (7.7s)
+12:12:50 | INFO | wav2vec2_weighted seed0 fold2: 36 epochs, best val macro-F1 0.7083 (8.5s)
+12:12:59 | INFO | wav2vec2_weighted seed0 fold3: 39 epochs, best val macro-F1 0.6512 (9.6s)
+12:13:11 | INFO | wav2vec2_weighted seed0 fold4: 45 epochs, best val macro-F1 0.6812 (11.4s)
+12:13:20 | INFO | wav2vec2_weighted seed1 fold0: 37 epochs, best val macro-F1 0.6443 (8.8s)
+12:13:25 | INFO | wav2vec2_weighted seed1 fold1: 22 epochs, best val macro-F1 0.7401 (5.5s)
+12:13:31 | INFO | wav2vec2_weighted seed1 fold2: 25 epochs, best val macro-F1 0.7056 (6.1s)
+12:13:46 | INFO | wav2vec2_weighted seed1 fold3: 60 epochs, best val macro-F1 0.6599 (14.3s)
+12:13:56 | INFO | wav2vec2_weighted seed1 fold4: 39 epochs, best val macro-F1 0.6959 (9.6s)
+12:14:01 | INFO | wav2vec2_weighted seed2 fold0: 21 epochs, best val macro-F1 0.6362 (5.1s)
+12:14:07 | INFO | wav2vec2_weighted seed2 fold1: 26 epochs, best val macro-F1 0.7475 (6.2s)
+12:14:15 | INFO | wav2vec2_weighted seed2 fold2: 31 epochs, best val macro-F1 0.7115 (7.4s)
+12:14:17 | INFO | tune_lstm_T0 seed0 fold4: 30 epochs, best val macro-F1 0.5641 (312.1s)
+12:14:21 | INFO | wav2vec2_weighted seed2 fold3: 32 epochs, best val macro-F1 0.6478 (6.2s)
+12:14:26 | INFO | wav2vec2_weighted seed2 fold4: 40 epochs, best val macro-F1 0.6794 (5.6s)
+12:14:31 | INFO | wav2vec2_last seed0 fold0: 27 epochs, best val macro-F1 0.5092 (4.1s)
+12:14:39 | INFO | wav2vec2_last seed0 fold1: 45 epochs, best val macro-F1 0.6281 (8.4s)
+12:14:57 | INFO | wav2vec2_last seed0 fold2: 49 epochs, best val macro-F1 0.5904 (17.3s)
+12:15:08 | INFO | wav2vec2_last seed0 fold3: 45 epochs, best val macro-F1 0.5105 (11.2s)
+12:15:15 | INFO | wav2vec2_last seed0 fold4: 30 epochs, best val macro-F1 0.5087 (6.3s)
+12:17:58 | INFO | tune_lstm_T1 seed0 fold0: 30 epochs, best val macro-F1 0.5578 (212.4s)
+12:21:12 | INFO | tune_lstm_T1 seed0 fold1: 30 epochs, best val macro-F1 0.6469 (190.8s)
+12:24:00 | INFO | tune_lstm_T1 seed0 fold2: 26 epochs, best val macro-F1 0.5897 (165.4s)
+12:27:16 | INFO | tune_lstm_T1 seed0 fold3: 30 epochs, best val macro-F1 0.5479 (191.2s)
+12:30:26 | INFO | tune_lstm_T1 seed0 fold4: 30 epochs, best val macro-F1 0.5946 (186.1s)
+12:33:35 | INFO | tune_lstm_T2 seed0 fold0: 30 epochs, best val macro-F1 0.4534 (181.5s)
+12:37:02 | INFO | tune_lstm_T2 seed0 fold1: 30 epochs, best val macro-F1 0.5195 (203.6s)
+12:39:37 | INFO | tune_lstm_T2 seed0 fold2: 24 epochs, best val macro-F1 0.4540 (153.0s)
+12:42:47 | INFO | tune_lstm_T2 seed0 fold3: 30 epochs, best val macro-F1 0.4704 (186.3s)
+12:45:56 | INFO | tune_lstm_T2 seed0 fold4: 30 epochs, best val macro-F1 0.4850 (184.9s)
+12:47:27 | INFO | wavlm_weighted__groupdro_speaker seed0 fold0: 27 epochs, best val macro-F1 0.6571 (3.9s)
+12:47:31 | INFO | wavlm_weighted__groupdro_speaker seed0 fold1: 25 epochs, best val macro-F1 0.7602 (3.6s)
+12:47:36 | INFO | wavlm_weighted__groupdro_speaker seed0 fold2: 35 epochs, best val macro-F1 0.7627 (5.1s)
+12:47:42 | INFO | wavlm_weighted__groupdro_speaker seed0 fold3: 38 epochs, best val macro-F1 0.6601 (5.8s)
+12:47:47 | INFO | wavlm_weighted__groupdro_speaker seed0 fold4: 30 epochs, best val macro-F1 0.6980 (4.8s)
+12:47:51 | INFO | wavlm_weighted__groupdro_speaker seed1 fold0: 24 epochs, best val macro-F1 0.6555 (3.8s)
+12:47:56 | INFO | wavlm_weighted__groupdro_speaker seed1 fold1: 29 epochs, best val macro-F1 0.7597 (5.7s)
+12:48:05 | INFO | wavlm_weighted__groupdro_speaker seed1 fold2: 38 epochs, best val macro-F1 0.7475 (8.4s)
+12:48:13 | INFO | wavlm_weighted__groupdro_speaker seed1 fold3: 35 epochs, best val macro-F1 0.6593 (8.2s)
+12:48:23 | INFO | wavlm_weighted__groupdro_speaker seed1 fold4: 36 epochs, best val macro-F1 0.6952 (9.4s)
+12:48:34 | INFO | wavlm_weighted__groupdro_speaker seed2 fold0: 38 epochs, best val macro-F1 0.6715 (11.2s)
+12:48:44 | INFO | wavlm_weighted__groupdro_speaker seed2 fold1: 29 epochs, best val macro-F1 0.7581 (10.0s)
+12:48:57 | INFO | wavlm_weighted__groupdro_speaker seed2 fold2: 32 epochs, best val macro-F1 0.7505 (13.0s)
+12:49:13 | INFO | wavlm_weighted__groupdro_speaker seed2 fold3: 37 epochs, best val macro-F1 0.6534 (15.2s)
+12:49:38 | INFO | wavlm_weighted__groupdro_speaker seed2 fold4: 56 epochs, best val macro-F1 0.6945 (24.6s)
+12:49:48 | INFO | wavlm_weighted__speaker_norm seed0 fold0: 22 epochs, best val macro-F1 0.8110 (9.7s)
+12:50:00 | INFO | wavlm_weighted__speaker_norm seed0 fold1: 28 epochs, best val macro-F1 0.8409 (11.0s)
+12:50:13 | INFO | wavlm_weighted__speaker_norm seed0 fold2: 33 epochs, best val macro-F1 0.8302 (12.8s)
+12:50:20 | INFO | wavlm_weighted__speaker_norm seed0 fold3: 21 epochs, best val macro-F1 0.8297 (7.6s)
+12:50:29 | INFO | wavlm_weighted__speaker_norm seed0 fold4: 22 epochs, best val macro-F1 0.8401 (8.0s)
+12:50:41 | INFO | wavlm_weighted__speaker_norm seed1 fold0: 35 epochs, best val macro-F1 0.8096 (12.7s)
+12:50:57 | INFO | wavlm_weighted__speaker_norm seed1 fold1: 44 epochs, best val macro-F1 0.8390 (15.5s)
+12:51:01 | INFO | lstm_full seed0 fold0: 30 epochs, best val macro-F1 0.5578 (230.1s)
+12:51:06 | INFO | wavlm_weighted__speaker_norm seed1 fold2: 36 epochs, best val macro-F1 0.8351 (9.1s)
+12:51:13 | INFO | wavlm_weighted__speaker_norm seed1 fold3: 28 epochs, best val macro-F1 0.8340 (7.0s)
+12:51:21 | INFO | wavlm_weighted__speaker_norm seed1 fold4: 22 epochs, best val macro-F1 0.8440 (7.4s)
+12:51:30 | INFO | wavlm_weighted__speaker_norm seed2 fold0: 26 epochs, best val macro-F1 0.8075 (8.6s)
+12:51:39 | INFO | wavlm_weighted__speaker_norm seed2 fold1: 26 epochs, best val macro-F1 0.8485 (8.7s)
+12:51:49 | INFO | wavlm_weighted__speaker_norm seed2 fold2: 30 epochs, best val macro-F1 0.8362 (9.9s)
+12:52:05 | INFO | wavlm_weighted__speaker_norm seed2 fold3: 48 epochs, best val macro-F1 0.8383 (16.0s)
+12:52:12 | INFO | wavlm_weighted__speaker_norm seed2 fold4: 21 epochs, best val macro-F1 0.8408 (7.2s)
+12:53:06 | INFO | wavlm_weighted__speaker_norm_enrol12 seed0 fold0: 41 epochs, best val macro-F1 0.7833 (13.9s)
+12:53:16 | INFO | wavlm_weighted__speaker_norm_enrol12 seed0 fold1: 29 epochs, best val macro-F1 0.7921 (9.4s)
+12:53:26 | INFO | wavlm_weighted__speaker_norm_enrol12 seed0 fold2: 32 epochs, best val macro-F1 0.7884 (10.4s)
+12:53:33 | INFO | wavlm_weighted__speaker_norm_enrol12 seed0 fold3: 20 epochs, best val macro-F1 0.7879 (6.4s)
+12:53:42 | INFO | wavlm_weighted__speaker_norm_enrol12 seed0 fold4: 28 epochs, best val macro-F1 0.8005 (9.2s)
+12:53:50 | INFO | wavlm_weighted__speaker_norm_enrol12 seed1 fold0: 23 epochs, best val macro-F1 0.7793 (8.1s)
+12:54:04 | INFO | wavlm_weighted__speaker_norm_enrol12 seed1 fold1: 38 epochs, best val macro-F1 0.7951 (13.5s)
+12:54:12 | INFO | wavlm_weighted__speaker_norm_enrol12 seed1 fold2: 23 epochs, best val macro-F1 0.7955 (8.1s)
+12:54:30 | INFO | wavlm_weighted__speaker_norm_enrol12 seed1 fold3: 47 epochs, best val macro-F1 0.7964 (18.0s)
+12:54:40 | INFO | wavlm_weighted__speaker_norm_enrol12 seed1 fold4: 25 epochs, best val macro-F1 0.8027 (9.6s)
+12:54:48 | INFO | wavlm_weighted__speaker_norm_enrol12 seed2 fold0: 22 epochs, best val macro-F1 0.7744 (7.8s)
+12:54:57 | INFO | wavlm_weighted__speaker_norm_enrol12 seed2 fold1: 26 epochs, best val macro-F1 0.7998 (8.8s)
+12:55:06 | INFO | wavlm_weighted__speaker_norm_enrol12 seed2 fold2: 24 epochs, best val macro-F1 0.7948 (8.2s)
+12:55:14 | INFO | wavlm_weighted__speaker_norm_enrol12 seed2 fold3: 23 epochs, best val macro-F1 0.7871 (8.0s)
+12:55:19 | INFO | lstm_full seed0 fold1: 30 epochs, best val macro-F1 0.6469 (249.8s)
+12:55:21 | INFO | wavlm_weighted__speaker_norm_enrol12 seed2 fold4: 21 epochs, best val macro-F1 0.8016 (7.1s)
+12:58:33 | INFO | lstm_full seed0 fold2: 26 epochs, best val macro-F1 0.5897 (190.3s)
+13:01:42 | INFO | lstm_mfcc seed0 fold0: 28 epochs, best val macro-F1 0.5051 (871.2s)
+13:02:16 | INFO | lstm_full seed0 fold3: 30 epochs, best val macro-F1 0.5479 (218.9s)
+13:05:29 | INFO | lstm_full seed0 fold4: 30 epochs, best val macro-F1 0.5946 (190.3s)
+13:08:36 | INFO | lstm_full seed1 fold0: 30 epochs, best val macro-F1 0.5644 (184.5s)
+13:10:20 | INFO | extracting noisy (20dB) acoustic features
+13:11:14 | INFO | extracting wavlm embeddings (microsoft/wavlm-base-plus, 94.4M params) for 7441 clips on cpu
+13:11:16 | INFO |   wavlm: 0 / 7441
+13:11:33 | INFO | lstm_full seed1 fold1: 22 epochs, best val macro-F1 0.6316 (175.1s)
+13:13:20 | INFO |   wavlm: 1000 / 7441
+13:14:38 | INFO | lstm_full seed1 fold2: 22 epochs, best val macro-F1 0.5907 (173.6s)
+13:15:44 | INFO |   wavlm: 2000 / 7441
+13:18:44 | INFO | lstm_full seed1 fold3: 30 epochs, best val macro-F1 0.5372 (241.2s)
+13:18:59 | INFO |   wavlm: 3000 / 7441
+13:22:28 | INFO |   wavlm: 4000 / 7441
+13:22:48 | INFO | lstm_full seed1 fold4: 30 epochs, best val macro-F1 0.5878 (238.4s)
+13:25:17 | INFO |   wavlm: 5000 / 7441
+13:26:32 | INFO | lstm_full seed2 fold0: 30 epochs, best val macro-F1 0.5144 (219.5s)
+13:28:45 | INFO |   wavlm: 6000 / 7441
+13:29:18 | INFO | lstm_full seed2 fold1: 21 epochs, best val macro-F1 0.6354 (161.5s)
+13:32:23 | INFO |   wavlm: 7000 / 7441
+13:33:07 | INFO | lstm_full seed2 fold2: 30 epochs, best val macro-F1 0.6005 (225.4s)
+13:34:25 | INFO | extracting noisy (10dB) acoustic features
+13:35:11 | INFO | extracting wavlm embeddings (microsoft/wavlm-base-plus, 94.4M params) for 7441 clips on cpu
+13:35:11 | INFO |   wavlm: 0 / 7441
+13:36:48 | INFO | lstm_full seed2 fold3: 30 epochs, best val macro-F1 0.5491 (216.7s)
+13:36:57 | INFO |   wavlm: 1000 / 7441
+13:39:07 | INFO |   wavlm: 2000 / 7441
+13:40:26 | INFO | lstm_full seed2 fold4: 30 epochs, best val macro-F1 0.5786 (208.2s)
+13:41:19 | INFO |   wavlm: 3000 / 7441
+13:43:45 | INFO | lstm_mfcc seed0 fold0: 30 epochs, best val macro-F1 0.5244 (187.5s)
+13:43:50 | INFO |   wavlm: 4000 / 7441
+13:44:43 | INFO | ==================== stage: errors ====================
+13:44:44 | INFO | stage errors finished in 1.0s
+13:44:44 | INFO | ==================== stage: fairness ====================
+13:44:49 | INFO | [baseline] lstm_full gaps: {'Sex': np.float64(0.044), 'AgeGroup': np.float64(0.022), 'Race': np.float64(0.012), 'Ethnicity': np.float64(0.037)}
+13:44:55 | INFO | [baseline] wavlm_weighted gaps: {'Sex': np.float64(0.038), 'AgeGroup': np.float64(0.015), 'Race': np.float64(0.021), 'Ethnicity': np.float64(0.05)}
+13:45:00 | INFO | [baseline] wav2vec2_weighted gaps: {'Sex': np.float64(0.028), 'AgeGroup': np.float64(0.013), 'Race': np.float64(0.011), 'Ethnicity': np.float64(0.035)}
+13:45:00 | INFO | stage fairness finished in 16.8s
+13:45:00 | INFO | pipeline complete
+13:45:45 | INFO | wavlm_weighted__groupdro_Sex_x_class seed0 fold0: 22 epochs, best val macro-F1 0.6619 (8.1s)
+13:46:03 | INFO | wavlm_weighted__groupdro_Sex_x_class seed0 fold1: 48 epochs, best val macro-F1 0.7641 (17.4s)
+13:46:11 | INFO | wavlm_weighted__groupdro_Sex_x_class seed0 fold2: 20 epochs, best val macro-F1 0.7225 (7.5s)
+13:46:20 | INFO | wavlm_weighted__groupdro_Sex_x_class seed0 fold3: 26 epochs, best val macro-F1 0.6595 (9.4s)
+13:46:35 | INFO | wavlm_weighted__groupdro_Sex_x_class seed0 fold4: 42 epochs, best val macro-F1 0.7152 (15.1s)
+13:46:43 | INFO | wavlm_weighted__groupdro_Sex_x_class seed1 fold0: 20 epochs, best val macro-F1 0.6627 (7.1s)
+13:46:53 | INFO | wavlm_weighted__groupdro_Sex_x_class seed1 fold1: 29 epochs, best val macro-F1 0.7691 (10.6s)
+13:46:59 | INFO | wavlm_weighted__groupdro_Sex_x_class seed1 fold2: 16 epochs, best val macro-F1 0.7213 (5.8s)
+13:47:08 | INFO | wavlm_weighted__groupdro_Sex_x_class seed1 fold3: 23 epochs, best val macro-F1 0.6602 (8.5s)
+13:47:09 | INFO | lstm_mfcc seed0 fold1: 30 epochs, best val macro-F1 0.6441 (201.9s)
+13:47:22 | INFO |   wavlm: 5000 / 7441
+13:47:23 | INFO | wavlm_weighted__groupdro_Sex_x_class seed1 fold4: 43 epochs, best val macro-F1 0.7197 (14.5s)
+13:47:35 | INFO | wavlm_weighted__groupdro_Sex_x_class seed2 fold0: 36 epochs, best val macro-F1 0.6719 (12.6s)
+13:47:45 | INFO | wavlm_weighted__groupdro_Sex_x_class seed2 fold1: 26 epochs, best val macro-F1 0.7654 (9.4s)
+13:47:59 | INFO | wavlm_weighted__groupdro_Sex_x_class seed2 fold2: 38 epochs, best val macro-F1 0.7280 (13.8s)
+13:48:08 | INFO | wavlm_weighted__groupdro_Sex_x_class seed2 fold3: 26 epochs, best val macro-F1 0.6633 (9.4s)
+13:48:22 | INFO | wavlm_weighted__groupdro_Sex_x_class seed2 fold4: 36 epochs, best val macro-F1 0.7189 (13.1s)
+13:50:32 | INFO | lstm_mfcc seed0 fold2: 30 epochs, best val macro-F1 0.5818 (201.7s)
+13:50:43 | INFO |   wavlm: 6000 / 7441
+13:53:49 | INFO | lstm_mfcc seed0 fold3: 30 epochs, best val macro-F1 0.5311 (194.9s)
+13:53:54 | INFO |   wavlm: 7000 / 7441
+13:56:07 | INFO | extracting noisy (5dB) acoustic features
+13:56:59 | INFO | extracting wavlm embeddings (microsoft/wavlm-base-plus, 94.4M params) for 7441 clips on cpu
+13:56:59 | INFO |   wavlm: 0 / 7441
+13:57:23 | INFO | lstm_mfcc seed0 fold4: 30 epochs, best val macro-F1 0.5833 (212.3s)
+13:59:13 | INFO |   wavlm: 1000 / 7441
+14:01:03 | INFO | lstm_mfcc_delta seed0 fold0: 30 epochs, best val macro-F1 0.5325 (212.5s)
+14:01:34 | INFO |   wavlm: 2000 / 7441
+14:04:13 | INFO |   wavlm: 3000 / 7441
+14:04:21 | INFO | lstm_mfcc_delta seed0 fold1: 27 epochs, best val macro-F1 0.6394 (194.6s)
+14:06:53 | INFO |   wavlm: 4000 / 7441
+14:08:00 | INFO | lstm_mfcc_delta seed0 fold2: 30 epochs, best val macro-F1 0.5804 (215.7s)
+14:09:54 | INFO |   wavlm: 5000 / 7441
+14:11:44 | INFO | lstm_mfcc_delta seed0 fold3: 30 epochs, best val macro-F1 0.5210 (220.7s)
+14:12:55 | INFO |   wavlm: 6000 / 7441
+14:15:28 | INFO | lstm_mfcc_delta seed0 fold4: 30 epochs, best val macro-F1 0.5645 (219.9s)
+14:16:22 | INFO |   wavlm: 7000 / 7441
+14:18:56 | INFO | lstm_logmel seed0 fold0: 30 epochs, best val macro-F1 0.5470 (203.2s)
+14:21:45 | INFO |   group SHAP 0 / 600
+14:22:02 | INFO | lstm_logmel seed0 fold1: 30 epochs, best val macro-F1 0.6352 (183.9s)
+14:22:14 | INFO |   group SHAP 100 / 600
+14:22:48 | INFO |   group SHAP 200 / 600
+14:23:23 | INFO |   group SHAP 300 / 600
+14:23:52 | INFO |   group SHAP 400 / 600
+14:24:23 | INFO |   group SHAP 500 / 600
+14:25:04 | INFO |   band SHAP [lstm_full] 0 / 240
+14:25:30 | INFO | lstm_logmel seed0 fold2: 30 epochs, best val macro-F1 0.6075 (205.2s)
+14:25:31 | INFO |   band SHAP [lstm_full] 40 / 240
+14:25:56 | INFO |   band SHAP [lstm_full] 80 / 240
+14:26:25 | INFO |   band SHAP [lstm_full] 120 / 240
+14:26:50 | INFO |   band SHAP [lstm_full] 160 / 240
+14:27:17 | INFO |   band SHAP [lstm_full] 200 / 240
+14:27:32 | INFO | lstm_logmel seed0 fold3: 18 epochs, best val macro-F1 0.4898 (118.6s)
+14:27:44 | INFO |   band SHAP [wavlm_weighted] 0 / 240
+14:31:50 | INFO | lstm_logmel seed0 fold4: 30 epochs, best val macro-F1 0.5662 (254.4s)
+14:34:07 | INFO |   band SHAP [wavlm_weighted] 40 / 240
+14:35:33 | INFO | ==================== stage: eda ====================
+14:35:45 | INFO | stage eda finished in 12.1s
+14:35:45 | INFO | pipeline complete
+14:36:29 | INFO | ==================== stage: eda ====================
+14:36:42 | INFO | stage eda finished in 13.1s
+14:36:42 | INFO | pipeline complete
+14:37:16 | INFO | lstm_full__groupdro_speaker seed0 fold0: 30 epochs, best val macro-F1 0.5454 (316.4s)
+14:42:12 | INFO | lstm_full__groupdro_speaker seed0 fold1: 30 epochs, best val macro-F1 0.6259 (291.4s)
+14:42:14 | INFO |   band SHAP [wavlm_weighted] 80 / 240
+14:46:19 | INFO | lstm_full__groupdro_speaker seed0 fold2: 25 epochs, best val macro-F1 0.5566 (243.1s)
+14:51:20 | INFO | lstm_full__groupdro_speaker seed0 fold3: 30 epochs, best val macro-F1 0.5493 (294.0s)
+14:52:45 | INFO |   band SHAP [wavlm_weighted] 120 / 240
+14:56:11 | INFO | lstm_full__groupdro_speaker seed0 fold4: 30 epochs, best val macro-F1 0.5437 (284.7s)
+14:58:16 | INFO |   band SHAP [wavlm_weighted] 160 / 240
+15:00:48 | INFO | lstm_full__speaker_norm seed0 fold0: 30 epochs, best val macro-F1 0.6155 (266.6s)
+15:03:01 | INFO |   band SHAP [wavlm_weighted] 200 / 240
+15:05:07 | INFO | lstm_full__speaker_norm seed0 fold1: 28 epochs, best val macro-F1 0.6831 (254.0s)
+15:08:14 | INFO | lstm_full__speaker_norm seed0 fold2: 21 epochs, best val macro-F1 0.6194 (182.0s)
+15:11:46 | INFO | lstm_full__speaker_norm seed0 fold3: 28 epochs, best val macro-F1 0.6308 (207.6s)
+15:15:08 | INFO | lstm_full__speaker_norm seed0 fold4: 30 epochs, best val macro-F1 0.6428 (196.9s)
+15:18:21 | INFO | lstm_full__speaker_norm_enrol12 seed0 fold0: 30 epochs, best val macro-F1 0.5788 (182.1s)
+15:22:00 | INFO | lstm_full__speaker_norm_enrol12 seed0 fold1: 29 epochs, best val macro-F1 0.6556 (215.8s)
+15:24:30 | INFO | lstm_full__speaker_norm_enrol12 seed0 fold2: 21 epochs, best val macro-F1 0.6127 (146.8s)
+15:28:22 | INFO | lstm_full__speaker_norm_enrol12 seed0 fold3: 30 epochs, best val macro-F1 0.6109 (227.2s)
+15:31:40 | INFO | lstm_full__speaker_norm_enrol12 seed0 fold4: 30 epochs, best val macro-F1 0.6132 (193.0s)
+15:34:55 | INFO | lstm_full__groupdro_Sex_x_class seed0 fold0: 30 epochs, best val macro-F1 0.5350 (170.3s)
+15:38:00 | INFO | lstm_full__groupdro_Sex_x_class seed0 fold1: 30 epochs, best val macro-F1 0.6566 (183.3s)
+15:41:06 | INFO | lstm_full__groupdro_Sex_x_class seed0 fold2: 30 epochs, best val macro-F1 0.5687 (183.3s)
+15:43:54 | INFO | lstm_full__groupdro_Sex_x_class seed0 fold3: 27 epochs, best val macro-F1 0.5340 (165.0s)
+15:47:16 | INFO | lstm_full__groupdro_Sex_x_class seed0 fold4: 30 epochs, best val macro-F1 0.5683 (199.0s)
